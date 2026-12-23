@@ -305,22 +305,8 @@ async function admin(req, env) {
   const filasMsj = msj.map(m => `<article><p class="meta">${esc(m.fecha.slice(0, 16).replace("T", " "))} UTC · ${m.tipo === "te-sirvio" ? "“¿Te sirvió?”: No" : "Escribinos"}${m.herramienta ? " · " + esc(m.herramienta) : ""}${m.causa ? " · " + esc(m.causa) : ""}</p>` + `<p class="texto">${esc(m.mensaje)}</p><p class="meta">${m.correo ? `<a href="mailto:${esc(m.correo)}">${esc(m.correo)}</a>` : "Sin correo"}</p>` + `<form method="post" action="/admin/borrar"><input type="hidden" name="id" value="${m.id}"><button>Borrar</button></form></article>`).join("") || "<p>No hay mensajes.</p>";
   const filasUso = uso.map(u => `<tr><td>${esc(u.herramienta)}</td><td>${u.bien}</td><td>${u.mal}</td><td>${u.cancelados}</td><td>${u.si}</td><td>${u.no}</td></tr>`).join("");
   const filasErr = errores.map(e => `<tr><td>${esc(e.herramienta)}</td><td>${esc(e.resultado)}</td><td>${e.n}</td></tr>`).join("");
-  let meca = [];
-  try {
-    meca = (await env.DB.prepare("SELECT idioma, dur, rango, n FROM meca ORDER BY idioma, dur, rango").all()).results;
-  } catch (e) {}
-  const grupos = {};
-  meca.forEach(r => {
-    const k = r.idioma + "|" + r.dur;
-    (grupos[k] = grupos[k] || Array(11).fill(0))[r.rango] = r.n;
-  });
-  const filasMeca = Object.keys(grupos).map(k => {
-    const [idi, dur] = k.split("|"), b = grupos[k], tot = b.reduce((a, n) => a + n, 0);
-    return `<tr><td>${esc(idi)}</td><td>${dur} s</td><td>${tot}${tot >= 100 ? " ✓" : ""}</td>${b.map(n => `<td>${n || ""}</td>`).join("")}</tr>`;
-  }).join("");
-  const enc = idx => idx.map(i => `<th>${i === 10 ? "100+" : i * 10 + "–" + (i + 1) * 10}</th>`).join("");
   const avisos = [ !env.TURNSTILE_SECRETO && "Turnstile no está configurado: el formulario acepta mensajes sin verificación." ].filter(Boolean);
-  const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">\n<title>Calcumakk — mensajes</title><style>body{margin:0;background:#F2EFE8;color:#2A2723;font:15px/1.5 system-ui,sans-serif}main{max-width:900px;margin:0 auto;padding:32px 20px}\nh1{font-weight:400;font-size:28px;margin:0 0 24px}h2{font-size:13px;letter-spacing:1.2px;text-transform:uppercase;font-weight:600;margin:36px 0 12px;border-bottom:1px solid #2A2723;padding-bottom:8px}\narticle{border-bottom:1px solid #DCD6CA;padding:14px 0}.meta{color:#6E685E;font-size:13px;margin:0}.texto{white-space:pre-wrap;margin:6px 0}a{color:#8A4F0C}\nform{margin:6px 0 0}button{background:none;border:0;color:#8A4F0C;cursor:pointer;padding:0;font:inherit;font-size:13px}table{border-collapse:collapse;width:100%}\ntd,th{text-align:left;padding:6px 8px;border-bottom:1px solid #DCD6CA;font-size:14px}th{font-weight:500;color:#6E685E}.aviso{color:#8A4F0C}</style></head><body><main>\n<h1>Calcumakk — mensajes y uso</h1><p class="meta"><a href="/admin/descargar">Descargar todo (Excel)</a> · <a href="/admin/salir">Salir</a></p>${avisos.map(a => `<p class="aviso">${esc(a)}</p>`).join("")}\n<h2>Mensajes (${msj.length})</h2>${filasMsj}\n<h2>Uso de los últimos 30 días</h2><table><tr><th>Herramienta</th><th>Bien</th><th>Con error</th><th>Cancelados</th><th>Te sirvió: sí</th><th>No</th></tr>${filasUso || '<tr><td colspan="6">Sin datos.</td></tr>'}</table>\n<h2>Prueba de mecanografía (todas las pruebas)</h2><p class="meta">Pruebas por idioma y duración. El gráfico de la página se muestra desde 100 (✓). Rangos en palabras por minuto; en ja, ko y zh son caracteres por minuto, de a 30 (0–30 … 300+).</p><div style="overflow-x:auto"><table><tr><th>Idioma</th><th>Duración</th><th>Pruebas</th>${enc([ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 ])}</tr>${filasMeca || '<tr><td colspan="14">Sin pruebas todavía.</td></tr>'}</table></div>\n<h2>Errores de los últimos 30 días</h2><table><tr><th>Herramienta</th><th>Error</th><th>Veces</th></tr>${filasErr || '<tr><td colspan="3">Sin errores.</td></tr>'}</table>\n</main></body></html>`;
+  const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">\n<title>Calcumakk — mensajes</title><style>body{margin:0;background:#F2EFE8;color:#2A2723;font:15px/1.5 system-ui,sans-serif}main{max-width:900px;margin:0 auto;padding:32px 20px}\nh1{font-weight:400;font-size:28px;margin:0 0 24px}h2{font-size:13px;letter-spacing:1.2px;text-transform:uppercase;font-weight:600;margin:36px 0 12px;border-bottom:1px solid #2A2723;padding-bottom:8px}\narticle{border-bottom:1px solid #DCD6CA;padding:14px 0}.meta{color:#6E685E;font-size:13px;margin:0}.texto{white-space:pre-wrap;margin:6px 0}a{color:#8A4F0C}\nform{margin:6px 0 0}button{background:none;border:0;color:#8A4F0C;cursor:pointer;padding:0;font:inherit;font-size:13px}table{border-collapse:collapse;width:100%}\ntd,th{text-align:left;padding:6px 8px;border-bottom:1px solid #DCD6CA;font-size:14px}th{font-weight:500;color:#6E685E}.aviso{color:#8A4F0C}</style></head><body><main>\n<h1>Calcumakk — mensajes y uso</h1><p class="meta"><a href="/admin/descargar">Descargar todo (Excel)</a> · <a href="/admin/salir">Salir</a></p>${avisos.map(a => `<p class="aviso">${esc(a)}</p>`).join("")}\n<h2>Mensajes (${msj.length})</h2>${filasMsj}\n<h2>Uso de los últimos 30 días</h2><table><tr><th>Herramienta</th><th>Bien</th><th>Con error</th><th>Cancelados</th><th>Te sirvió: sí</th><th>No</th></tr>${filasUso || '<tr><td colspan="6">Sin datos.</td></tr>'}</table>\n<h2>Errores de los últimos 30 días</h2><table><tr><th>Herramienta</th><th>Error</th><th>Veces</th></tr>${filasErr || '<tr><td colspan="3">Sin errores.</td></tr>'}</table>\n</main></body></html>`;
   return new Response(html, {
     headers: {
       "content-type": "text/html; charset=utf-8",
@@ -500,39 +486,6 @@ async function clave(req, env, accion) {
   });
 }
 
-const IDIOMAS = [ "es", "en", "pt", "fr", "de", "it", "nl", "pl", "cs", "sk", "sv", "tr", "ru", "uk", "hi", "id", "ja", "ko", "zh" ], DURS = [ 30, 60, 180 ];
-
-let tablaMeca = false;
-
-async function meca(req, env) {
-  const d = await leerJson(req);
-  if (!d) return json({
-    ok: false
-  }, 400);
-  const r = Number.isInteger(d.rango) && d.rango >= 0 && d.rango <= 10 ? d.rango : -1;
-  if (r < 0 || !IDIOMAS.includes(d.idioma) || !DURS.includes(d.dur)) return json({
-    ok: false
-  }, 400);
-  if (!await turnstileOk(env, d.token)) return json({
-    ok: false,
-    error: "verificacion"
-  }, 403);
-  if (!tablaMeca) {
-    await env.DB.prepare("CREATE TABLE IF NOT EXISTS meca (idioma TEXT NOT NULL, dur INTEGER NOT NULL, rango INTEGER NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (idioma, dur, rango))").run();
-    tablaMeca = true;
-  }
-  await env.DB.prepare("INSERT INTO meca (idioma, dur, rango, n) VALUES (?, ?, ?, 1) ON CONFLICT (idioma, dur, rango) DO UPDATE SET n = n + 1").bind(d.idioma, d.dur, r).run();
-  const filas = (await env.DB.prepare("SELECT rango, n FROM meca WHERE idioma = ? AND dur = ?").bind(d.idioma, d.dur).all()).results;
-  const barras = Array(11).fill(0);
-  filas.forEach(f => {
-    if (f.rango >= 0 && f.rango <= 10) barras[f.rango] = f.n;
-  });
-  return json({
-    ok: true,
-    barras: barras
-  });
-}
-
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -554,7 +507,6 @@ export default {
         }, 503);
         if (url.pathname === "/api/mensaje") return await mensaje(req, env);
         if (url.pathname === "/api/contar") return await contar(req, env);
-        if (url.pathname === "/api/meca") return await meca(req, env);
         return new Response(null, {
           status: 404
         });
