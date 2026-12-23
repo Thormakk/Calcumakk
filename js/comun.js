@@ -114,37 +114,50 @@
     empujado = bloque;
     return Math.ceil(falta);
   }
-  function ubicar(dp, boton, lista, reintentar) {
-    dp.classList.toggle("arriba", filaHaciaArriba(dp));
-    if (!dp.classList.contains("arriba")) {
-      var sobra = boton.getBoundingClientRect().bottom + 4 + altoDe(lista) + ESPACIO_BARRA - window.innerHeight;
-      if (sobra > 0) window.scrollBy({
-        top: Math.ceil(sobra),
-        behavior: DUR_E ? "smooth" : "auto"
-      });
-      return;
+  var reservado = null;
+  S.liberar = function() {
+    if (reservado) {
+      reservado.style.marginBottom = reservado.getAttribute("data-mb0") || "";
+      reservado.removeAttribute("data-mb0");
+      reservado = null;
     }
-    var bloque = dp.closest(".h-opciones"), cab = d.querySelector(".cabecera"), rc = cab ? cab.getBoundingClientRect() : null;
-    var techo = (rc && rc.bottom > 0 ? rc.bottom : 0) + ESPACIO_BARRA, falta = Math.max(0, Math.ceil(techo - (boton.getBoundingClientRect().top - corrida(boton) - altoArriba(lista))));
-    if (tapariaAnuncio(boton, lista, true, bloque ? falta : 0) && reintentar && window.scrollY > 0) {
-      lista.style.visibility = "hidden";
-      window.scrollTo({
-        top: 0,
-        behavior: DUR_E ? "smooth" : "auto"
-      });
-      setTimeout(function() {
-        ubicar(dp, boton, lista, false);
-        lista.style.visibility = "";
-      }, DUR_E ? 520 : 0);
-      return;
-    }
-    empujarSiHaceFalta(dp, boton, lista);
+  };
+  S.reservar = function(ancla, fondo, izq, der, desde) {
+    S.liberar();
+    var nec = 0;
+    Array.prototype.forEach.call(d.querySelectorAll('.anuncio, [aria-label="Publicidad"]'), function(an) {
+      if (!an.offsetParent) return;
+      var q = an.getBoundingClientRect();
+      if (q.width > 0 && q.left < der && q.right > izq && q.top < fondo + CERCA && q.bottom > desde) nec = Math.max(nec, fondo + CERCA - q.top);
+    });
+    if (nec <= 0) return 0;
+    var tarjeta = ancla.closest(".cx-gen") || ancla.closest(".gen");
+    if (!tarjeta) return 0;
+    var mb = parseFloat(getComputedStyle(tarjeta).marginBottom) || 0, sig = tarjeta.nextElementSibling, mt = sig ? parseFloat(getComputedStyle(sig).marginTop) || 0 : 0;
+    mb = Math.max(mb, mt);
+    tarjeta.setAttribute("data-mb0", tarjeta.style.marginBottom || "");
+    tarjeta.style.transition = "margin-bottom " + DUR_E + "ms " + RES_E;
+    tarjeta.style.marginBottom = mb + Math.ceil(nec) + "px";
+    reservado = tarjeta;
+    return Math.ceil(nec);
+  };
+  function ubicar(dp, boton, lista) {
+    dp.classList.remove("arriba");
+    var r = boton.getBoundingClientRect(), h = altoDe(lista), rl = dp.getBoundingClientRect();
+    var sobra = r.bottom + 4 + h + ESPACIO_BARRA - window.innerHeight;
+    if (sobra > 0) window.scrollBy({
+      top: Math.ceil(sobra),
+      behavior: "auto"
+    });
+    r = boton.getBoundingClientRect();
+    S.reservar(boton, r.bottom + 4 + h, rl.left, rl.right, r.bottom);
   }
   function soltarEmpuje() {
     if (empujado) {
       empujado.style.transform = "";
       empujado = null;
     }
+    if (S.liberar) S.liberar();
   }
   function cerrarTodas(salvo) {
     if (!salvo) soltarEmpuje();

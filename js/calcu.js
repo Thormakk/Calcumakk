@@ -360,6 +360,7 @@
   var LISTA_PAIS = null;
   function cerrarLista() {
     if (LISTA_PAIS) {
+      if (window.Signo && Signo.liberar) Signo.liberar();
       LISTA_PAIS.remove();
       LISTA_PAIS = null;
       var q = $("h-pais-q");
@@ -415,7 +416,7 @@
       d.body.appendChild(el);
       LISTA_PAIS = el;
       q.setAttribute("aria-expanded", "true");
-      ubicar(el, q.getBoundingClientRect());
+      ubicar(el, q);
     };
     if (FER.indice) return pasar();
     fetch("/feriados/indice.json").then(function(r) {
@@ -508,44 +509,25 @@
     var id = c.querySelector("input").id.replace(/-d$/, ""), v = c.dataset.hoy;
     ponerFecha(id, v === "hoy" ? hoyISO() : v);
   });
-  function ubicar(el, rc) {
-    var ancho = el.offsetWidth, alto = el.offsetHeight, M = 8;
-    var anuncios = [].slice.call(d.querySelectorAll(".anuncio")).map(function(a) {
-      return a.getBoundingClientRect();
-    }).filter(function(q) {
-      return q.height > 0;
-    });
-    function solape(l, t) {
-      var n = 0;
-      anuncios.forEach(function(q) {
-        var w = Math.min(l + ancho, q.right) - Math.max(l, q.left), h = Math.min(t + alto, q.bottom) - Math.max(t, q.top);
-        if (w > 0 && h > 0) n += w * h;
-      });
-      return n;
-    }
-    function dentro(l, t) {
-      return l >= M && t >= M && l + ancho <= innerWidth - M && t + alto <= innerHeight - M;
-    }
+  var calIgnorar = 0;
+  function ubicar(el, ancla) {
+    var rc = ancla.getBoundingClientRect(), ancho = el.offsetWidth, alto = el.offsetHeight, M = 8;
     var izq = Math.min(Math.max(M, rc.left), innerWidth - ancho - M);
-    var cand = [ [ izq, rc.bottom + 6 ], [ izq, rc.top - alto - 6 ], [ rc.right + 8, rc.top ], [ rc.left - ancho - 8, rc.top ] ];
-    var mejor = null;
-    for (var k = 0; k < cand.length && !mejor; k++) if (dentro(cand[k][0], cand[k][1]) && solape(cand[k][0], cand[k][1]) === 0) mejor = cand[k];
-    if (!mejor) {
-      var m = Infinity;
-      cand.forEach(function(c) {
-        var l = Math.min(Math.max(M, c[0]), innerWidth - ancho - M), t = Math.min(Math.max(M, c[1]), innerHeight - alto - M), o = solape(l, t);
-        if (o < m) {
-          m = o;
-          mejor = [ l, t ];
-        }
-      });
+    var sobra = rc.bottom + 6 + alto + M - innerHeight;
+    if (sobra > 0) {
+      calIgnorar = Date.now() + 500;
+      window.scrollBy(0, Math.ceil(sobra));
+      rc = ancla.getBoundingClientRect();
     }
-    el.style.left = mejor[0] + "px";
-    el.style.top = mejor[1] + "px";
+    var top = Math.max(M, Math.min(rc.bottom + 6, innerHeight - alto - M));
+    if (window.Signo && Signo.reservar) Signo.reservar(ancla, top + alto, izq, izq + ancho, rc.bottom);
+    el.style.left = izq + "px";
+    el.style.top = top + "px";
   }
   var calAbierto = null;
   function cerrarCal(volver) {
     if (!calAbierto) return;
+    if (window.Signo && Signo.liberar) Signo.liberar();
     var b = calAbierto.boton;
     calAbierto.el.remove();
     b.setAttribute("aria-expanded", "false");
@@ -613,7 +595,7 @@
       el: el,
       boton: boton
     };
-    ubicar(el, campo.getBoundingClientRect());
+    ubicar(el, campo);
     var s = el.querySelector(".cx-dia.sel") || el.querySelector(".cx-dia.hoy") || el.querySelector(".cx-dia");
     if (s) s.focus({
       preventScroll: true
@@ -634,6 +616,7 @@
     cerrarCal();
   });
   addEventListener("scroll", function() {
+    if (Date.now() < calIgnorar) return;
     cerrarCal();
   }, {
     passive: true
