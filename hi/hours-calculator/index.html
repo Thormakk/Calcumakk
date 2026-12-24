@@ -32,9 +32,9 @@
 <link href="/img/icono.svg" rel="icon" type="image/svg+xml"/>
 <link as="font" crossorigin="" href="/fuentes/instrument-serif-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/fuentes/inter-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
-<link href="/css/signomakk.css?v=56" rel="stylesheet"/>
-<link href="/css/generador.css?v=56" rel="stylesheet"/>
-<link href="/css/calcu.css?v=56" rel="stylesheet"/>
+<link href="/css/signomakk.css?v=57" rel="stylesheet"/>
+<link href="/css/generador.css?v=57" rel="stylesheet"/>
+<link href="/css/calcu.css?v=57" rel="stylesheet"/>
 <script>
 
 (function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){d.classList.add("armada")},4000);if(location.hostname==="calcu.thormakk.dev")d.classList.add("produccion");try{if(localStorage.getItem("calcumakk-sin-anuncios")){d.classList.add("sin-anuncios");d.dataset.anuncio="ninguno"}}catch(e){}if(d.classList.contains("produccion")&&!d.classList.contains("sin-anuncios")&&!self.crossOriginIsolated){var a=document.createElement("script");a.async=true;a.crossOrigin="anonymous";a.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1961541553388127";document.head.appendChild(a)}var q=new URLSearchParams(location.search),t=q.get("tema");
@@ -72,7 +72,7 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <header class="h-cabeza"><div class="h-linea"><span></span><h1>घंटे कैलकुलेटर</h1><span></span></div>
 <p class="bajada">गणना करें कि आपने क्लॉक इन और आउट के बीच कितने घंटे काम किए, ब्रेक घटाकर, या अवधि की एक सूची जोड़ें।</p></header>
 <div class="h-principal">
-<section aria-label="काम किए गए घंटे" class="gen cx-gen" data-calc="horas"><div class="gen-datos"><h2 class="cx-titulo">काम किए गए घंटे</h2><div class="cx-campos"><div class="campo cx-num"><label for="h-ent">फ़ेड इन</label><input autocomplete="off" id="h-ent" inputmode="numeric" placeholder="09:00" type="text" value="09:00"/></div><div class="campo cx-num"><label for="h-sal">आउटपुट</label><input autocomplete="off" id="h-sal" inputmode="numeric" placeholder="09:00" type="text" value="17:30"/></div><div class="campo cx-num"><label for="h-des">ब्रेक (मिनट)</label><input autocomplete="off" id="h-des" inputmode="decimal" type="text" value="30"/></div></div></div><div aria-live="polite" class="cx-res"><div class="cx-dato cx-grande"><span>समय ने काम किया</span><b id="h-r">—</b></div><div class="cx-dato"><span>दशमलव घंटों में</span><b id="h-dec">—</b></div></div></section><section aria-label="अवधि का योग" class="gen cx-gen" data-calc="suma"><div class="gen-datos"><h2 class="cx-titulo">अवधि का योग</h2><div class="cx-campos"><div class="campo"><label for="su-lista">प्रति लाइन एक अवधि (घंटे:मिनट)</label><textarea autocomplete="off" class="cx-area" id="su-lista" rows="5" spellcheck="false">1:30
+<section aria-label="काम किए गए घंटे" class="gen cx-gen" data-calc="horas"><div class="gen-datos"><h2 class="cx-titulo">काम किए गए घंटे</h2><div class="cx-campos"><div class="campo cx-num"><label for="h-ent">शुरू</label><input autocomplete="off" id="h-ent" inputmode="numeric" placeholder="09:00" type="text" value="09:00"/></div><div class="campo cx-num"><label for="h-sal">खत्म</label><input autocomplete="off" id="h-sal" inputmode="numeric" placeholder="09:00" type="text" value="17:30"/></div><div class="campo cx-num"><label for="h-des">ब्रेक (मिनट)</label><input autocomplete="off" id="h-des" inputmode="decimal" type="text" value="30"/></div></div></div><div aria-live="polite" class="cx-res"><div class="cx-dato cx-grande"><span>काम किया गया समय</span><b id="h-r">—</b></div><div class="cx-dato"><span>दशमलव घंटों में</span><b id="h-dec">—</b></div></div></section><section aria-label="अवधियों का योग" class="gen cx-gen" data-calc="suma"><div class="gen-datos"><h2 class="cx-titulo">अवधियों का योग</h2><div class="cx-campos"><div class="campo"><label for="su-lista">प्रति लाइन एक अवधि (घंटे:मिनट)</label><textarea autocomplete="off" class="cx-area" id="su-lista" rows="5" spellcheck="false">1:30
 2:45
 0:50</textarea></div></div></div><div aria-live="polite" class="cx-res"><div class="cx-dato cx-grande"><span>कुल</span><b id="su-r">—</b></div><div class="cx-dato"><span>दशमलव घंटों में</span><b id="su-dec">—</b></div></div></section>
 <aside aria-label="विज्ञापन" class="anuncio anuncio-franja-herr"><div><b data-medida="728 × 90"></b><small>विज्ञापन स्थान 1</small></div></aside>
@@ -93,13 +93,13 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <span class="otras">Thormakk से भी: <a data-no-traducir="" href="https://folio.thormakk.dev/hi/">Foliomakk</a> · <a data-no-traducir="" href="https://imago.thormakk.dev/hi/">Imagomakk</a> · <a data-no-traducir="" href="https://signo.thormakk.dev/hi/">Signomakk</a> · <a data-no-traducir="" href="https://rota.thormakk.dev/hi/">Rotamakk</a> · <a data-no-traducir="" href="https://verbo.thormakk.dev/hi/">Verbomakk</a> · <a data-no-traducir="" href="https://audio.thormakk.dev/hi/">Auremakk</a> · <a data-no-traducir="" href="https://keyarmor.thormakk.dev/hi/">KeyArmor</a> · <a data-no-traducir="" href="https://keyarmordocs.thormakk.dev/hi/">KeyArmor Docs</a></span>
 </div></div>
 </footer>
-<script src="/js/i18n/rutas.js?v=56"></script>
-<script src="/js/i18n/hi.js?v=56"></script>
-<script src="/js/i18n.js?v=56"></script>
-<script src="/js/barra.js?v=56"></script>
-<script src="/js/comun.js?v=56"></script>
-<script src="/js/sitio.js?v=56"></script>
-<script src="/js/calculos.js?v=56"></script>
-<script src="/js/calcu.js?v=56"></script>
+<script src="/js/i18n/rutas.js?v=57"></script>
+<script src="/js/i18n/hi.js?v=57"></script>
+<script src="/js/i18n.js?v=57"></script>
+<script src="/js/barra.js?v=57"></script>
+<script src="/js/comun.js?v=57"></script>
+<script src="/js/sitio.js?v=57"></script>
+<script src="/js/calculos.js?v=57"></script>
+<script src="/js/calcu.js?v=57"></script>
 </body>
 </html>

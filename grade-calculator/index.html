@@ -32,9 +32,9 @@
 <link href="/img/icono.svg" rel="icon" type="image/svg+xml"/>
 <link as="font" crossorigin="" href="/fuentes/instrument-serif-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/fuentes/inter-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
-<link href="/css/signomakk.css?v=56" rel="stylesheet"/>
-<link href="/css/generador.css?v=56" rel="stylesheet"/>
-<link href="/css/calcu.css?v=56" rel="stylesheet"/>
+<link href="/css/signomakk.css?v=57" rel="stylesheet"/>
+<link href="/css/generador.css?v=57" rel="stylesheet"/>
+<link href="/css/calcu.css?v=57" rel="stylesheet"/>
 <script>
 
 (function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){d.classList.add("armada")},4000);if(location.hostname==="calcu.thormakk.dev")d.classList.add("produccion");try{if(localStorage.getItem("calcumakk-sin-anuncios")){d.classList.add("sin-anuncios");d.dataset.anuncio="ninguno"}}catch(e){}if(d.classList.contains("produccion")&&!d.classList.contains("sin-anuncios")&&!self.crossOriginIsolated){var a=document.createElement("script");a.async=true;a.crossOrigin="anonymous";a.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1961541553388127";document.head.appendChild(a)}var q=new URLSearchParams(location.search),t=q.get("tema");
@@ -72,11 +72,11 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <header class="h-cabeza"><div class="h-linea"><span></span><h1>Grade calculator</h1><span></span></div>
 <p class="bajada">Load your grades with the weight of each one and get the average. Then calculate which grade you need for what's left to reach your goal.</p></header>
 <div class="h-principal">
-<section aria-label="Notes" class="gen cx-gen" data-calc="notas"><div class="gen-datos"><h2 class="cx-titulo">Your notes</h2><div class="cx-filas" id="nt-filas"></div><div class="leido-acciones"><button id="nt-agregar" type="button">Add note</button></div></div><div aria-live="polite" class="cx-res"><div class="cx-dato cx-grande"><span>Average</span><b id="nt-prom">—</b></div><div class="cx-dato"><span>Loaded weight</span><b id="nt-peso">—</b></div></div></section><section aria-label="What grade do I need?" class="gen cx-gen" data-calc="necesaria"><div class="gen-datos"><h2 class="cx-titulo">What grade do I need?</h2><div class="cx-campos"><div class="campo cx-num"><label for="n-obj">Average you want to reach</label><input autocomplete="off" id="n-obj" inputmode="decimal" type="text" value="7"/></div><div class="campo cx-num"><label for="n-resto">Weight of what is missing (%)</label><input autocomplete="off" id="n-resto" inputmode="decimal" type="text" value="40"/></div></div><p class="cx-nota">Use the average and weight you carried above.</p></div><div aria-live="polite" class="cx-res"><div class="cx-dato cx-grande"><span>Note needed where missing</span><b id="n-r">—</b></div></div></section>
+<section aria-label="Grades" class="gen cx-gen" data-calc="notas"><div class="gen-datos"><h2 class="cx-titulo">Your notes</h2><div class="cx-filas" id="nt-filas"></div><div class="leido-acciones"><button id="nt-agregar" type="button">Add grade</button></div></div><div aria-live="polite" class="cx-res"><div class="cx-dato cx-grande"><span>Average</span><b id="nt-prom">—</b></div><div class="cx-dato"><span>Entered weight</span><b id="nt-peso">—</b></div></div></section><section aria-label="What grade do I need?" class="gen cx-gen" data-calc="necesaria"><div class="gen-datos"><h2 class="cx-titulo">What grade do I need?</h2><div class="cx-campos"><div class="campo cx-num"><label for="n-obj">Average you want to reach</label><input autocomplete="off" id="n-obj" inputmode="decimal" type="text" value="7"/></div><div class="campo cx-num"><label for="n-resto">Weight of what is missing (%)</label><input autocomplete="off" id="n-resto" inputmode="decimal" type="text" value="40"/></div></div><p class="cx-nota">Use the average and weight you carried above.</p></div><div aria-live="polite" class="cx-res"><div class="cx-dato cx-grande"><span>Grade needed for the rest</span><b id="n-r">—</b></div></div></section>
 <aside aria-label="Advertising" class="anuncio anuncio-franja-herr"><div><b data-medida="728 × 90"></b><small>Ad space 1</small></div></aside>
 </div>
 <aside aria-label="Options" class="h-opciones"><aside aria-label="Advertising" class="anuncio anuncio-herr"><div><b data-medida="300 × 250"></b><small>Ad space 1</small></div></aside></aside>
-<div class="h-resto"><section class="h-sec"><h2>How to do it</h2><ol><li>Write each note and its weight. If all are worth the same, leave the same weight on all of them.</li><li>Tap "Add note" to add more rows.</li><li>To know which grade you need, write down your goal and the weight of what is missing.</li></ol></section><section class="te-sirvio" id="te-sirvio"><p>Thank you for using Calcumakk. Did it help? <button data-ts="si" type="button">Yes</button> · <button data-ts="no" type="button">No</button></p><div id="ts-respuesta"></div></section><section class="h-sec faq"><h2>FAQ</h2><details><summary>What is the weight of a note?</summary><p>It's how much that grade is worth within the final average. An exam worth 40% weighs more than a task worth 10%. Weights don't have to add up to 100: the calculation adjusts them.</p></details><details><summary>How is the average calculated in pesos?</summary><p>Each note is multiplied by its weight, the results are summed, and divided by the sum of the weights.</p></details><details><summary>How is the grade I need calculated?</summary><p>The total points needed to reach the goal are calculated and the amount you have already added is subtracted. The remaining amount is divided by the remaining weight.</p></details><details><summary>Does it work for any grading scale?</summary><p>Yes. It works with 0 to 10, 0 to 100, letters with numeric equivalence, or any other scale, as long as you use the same one on all notes.</p></details><details><summary>Is what I write sent to any server?</summary><p>No. All calculations are done in your browser and the numbers don't leave your computer.</p></details></section></div>
+<div class="h-resto"><section class="h-sec"><h2>How to do it</h2><ol><li>Write each note and its weight. If all are worth the same, leave the same weight on all of them.</li><li>Tap "Add grade" to add more rows.</li><li>To know which grade you need, write down your goal and the weight of what is missing.</li></ol></section><section class="te-sirvio" id="te-sirvio"><p>Thank you for using Calcumakk. Did it help? <button data-ts="si" type="button">Yes</button> · <button data-ts="no" type="button">No</button></p><div id="ts-respuesta"></div></section><section class="h-sec faq"><h2>FAQ</h2><details><summary>What is the weight of a note?</summary><p>It's how much that grade is worth within the final average. An exam worth 40% weighs more than a task worth 10%. Weights don't have to add up to 100: the calculation adjusts them.</p></details><details><summary>How is the average calculated in pesos?</summary><p>Each note is multiplied by its weight, the results are summed, and divided by the sum of the weights.</p></details><details><summary>How is the grade I need calculated?</summary><p>The total points needed to reach the goal are calculated and the amount you have already added is subtracted. The remaining amount is divided by the remaining weight.</p></details><details><summary>Does it work for any grading scale?</summary><p>Yes. It works with 0 to 10, 0 to 100, letters with numeric equivalence, or any other scale, as long as you use the same one on all notes.</p></details><details><summary>Is what I write sent to any server?</summary><p>No. All calculations are done in your browser and the numbers don't leave your computer.</p></details></section></div>
 </div></div>
 </main>
 <footer class="pie">
@@ -91,13 +91,13 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <span class="otras">Also from Thormakk: <a data-no-traducir="" href="https://folio.thormakk.dev/">Foliomakk</a> · <a data-no-traducir="" href="https://imago.thormakk.dev/">Imagomakk</a> · <a data-no-traducir="" href="https://signo.thormakk.dev/">Signomakk</a> · <a data-no-traducir="" href="https://rota.thormakk.dev/">Rotamakk</a> · <a data-no-traducir="" href="https://verbo.thormakk.dev/">Verbomakk</a> · <a data-no-traducir="" href="https://audio.thormakk.dev/">Auremakk</a> · <a data-no-traducir="" href="https://keyarmor.thormakk.dev/">KeyArmor</a> · <a data-no-traducir="" href="https://keyarmordocs.thormakk.dev/">KeyArmor Docs</a></span>
 </div></div>
 </footer>
-<script src="/js/i18n/rutas.js?v=56"></script>
-<script src="/js/i18n/en.js?v=56"></script>
-<script src="/js/i18n.js?v=56"></script>
-<script src="/js/barra.js?v=56"></script>
-<script src="/js/comun.js?v=56"></script>
-<script src="/js/sitio.js?v=56"></script>
-<script src="/js/calculos.js?v=56"></script>
-<script src="/js/calcu.js?v=56"></script>
+<script src="/js/i18n/rutas.js?v=57"></script>
+<script src="/js/i18n/en.js?v=57"></script>
+<script src="/js/i18n.js?v=57"></script>
+<script src="/js/barra.js?v=57"></script>
+<script src="/js/comun.js?v=57"></script>
+<script src="/js/sitio.js?v=57"></script>
+<script src="/js/calculos.js?v=57"></script>
+<script src="/js/calcu.js?v=57"></script>
 </body>
 </html>

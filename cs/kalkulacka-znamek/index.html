@@ -32,9 +32,9 @@
 <link href="/img/icono.svg" rel="icon" type="image/svg+xml"/>
 <link as="font" crossorigin="" href="/fuentes/instrument-serif-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/fuentes/inter-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
-<link href="/css/signomakk.css?v=56" rel="stylesheet"/>
-<link href="/css/generador.css?v=56" rel="stylesheet"/>
-<link href="/css/calcu.css?v=56" rel="stylesheet"/>
+<link href="/css/signomakk.css?v=57" rel="stylesheet"/>
+<link href="/css/generador.css?v=57" rel="stylesheet"/>
+<link href="/css/calcu.css?v=57" rel="stylesheet"/>
 <script>
 
 (function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){d.classList.add("armada")},4000);if(location.hostname==="calcu.thormakk.dev")d.classList.add("produccion");try{if(localStorage.getItem("calcumakk-sin-anuncios")){d.classList.add("sin-anuncios");d.dataset.anuncio="ninguno"}}catch(e){}if(d.classList.contains("produccion")&&!d.classList.contains("sin-anuncios")&&!self.crossOriginIsolated){var a=document.createElement("script");a.async=true;a.crossOrigin="anonymous";a.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1961541553388127";document.head.appendChild(a)}var q=new URLSearchParams(location.search),t=q.get("tema");
@@ -72,11 +72,11 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <header class="h-cabeza"><div class="h-linea"><span></span><h1>Kalkulačka známek</h1><span></span></div>
 <p class="bajada">Naložte si známky váhou každé a získejte průměr. Pak si spočítejte, jakou známku potřebujete na to, co vám zbývá, abyste dosáhli svého cíle.</p></header>
 <div class="h-principal">
-<section aria-label="Poznámky" class="gen cx-gen" data-calc="notas"><div class="gen-datos"><h2 class="cx-titulo">Vaše poznámky</h2><div class="cx-filas" id="nt-filas"></div><div class="leido-acciones"><button id="nt-agregar" type="button">Přidat poznámku</button></div></div><div aria-live="polite" class="cx-res"><div class="cx-dato cx-grande"><span>Průměr</span><b id="nt-prom">—</b></div><div class="cx-dato"><span>Zatížení</span><b id="nt-peso">—</b></div></div></section><section aria-label="Jakou známku potřebuji?" class="gen cx-gen" data-calc="necesaria"><div class="gen-datos"><h2 class="cx-titulo">Jakou známku potřebuji?</h2><div class="cx-campos"><div class="campo cx-num"><label for="n-obj">Průměr, kterého chcete dosáhnout</label><input autocomplete="off" id="n-obj" inputmode="decimal" type="text" value="7"/></div><div class="campo cx-num"><label for="n-resto">Váha toho, co chybí (%)</label><input autocomplete="off" id="n-resto" inputmode="decimal" type="text" value="40"/></div></div><p class="cx-nota">Použijte výše uvedený průměr a váhu, kterou jste nesli.</p></div><div aria-live="polite" class="cx-res"><div class="cx-dato cx-grande"><span>Potřeba poznámky, kde chybí</span><b id="n-r">—</b></div></div></section>
+<section aria-label="Známky" class="gen cx-gen" data-calc="notas"><div class="gen-datos"><h2 class="cx-titulo">Vaše poznámky</h2><div class="cx-filas" id="nt-filas"></div><div class="leido-acciones"><button id="nt-agregar" type="button">Přidat známku</button></div></div><div aria-live="polite" class="cx-res"><div class="cx-dato cx-grande"><span>Průměr</span><b id="nt-prom">—</b></div><div class="cx-dato"><span>Zadaná váha</span><b id="nt-peso">—</b></div></div></section><section aria-label="Jakou známku potřebuji?" class="gen cx-gen" data-calc="necesaria"><div class="gen-datos"><h2 class="cx-titulo">Jakou známku potřebuji?</h2><div class="cx-campos"><div class="campo cx-num"><label for="n-obj">Průměr, kterého chcete dosáhnout</label><input autocomplete="off" id="n-obj" inputmode="decimal" type="text" value="7"/></div><div class="campo cx-num"><label for="n-resto">Váha toho, co chybí (%)</label><input autocomplete="off" id="n-resto" inputmode="decimal" type="text" value="40"/></div></div><p class="cx-nota">Použijte výše uvedený průměr a váhu, kterou jste nesli.</p></div><div aria-live="polite" class="cx-res"><div class="cx-dato cx-grande"><span>Potřebná známka na zbytek</span><b id="n-r">—</b></div></div></section>
 <aside aria-label="Reklama" class="anuncio anuncio-franja-herr"><div><b data-medida="728 × 90"></b><small>Reklamní prostor 1</small></div></aside>
 </div>
 <aside aria-label="Možnosti" class="h-opciones"><aside aria-label="Reklama" class="anuncio anuncio-herr"><div><b data-medida="300 × 250"></b><small>Reklamní prostor 1</small></div></aside></aside>
-<div class="h-resto"><section class="h-sec"><h2>Jak na to</h2><ol><li>Napište každou notu a její váhu. Pokud mají všechny stejnou hodnotu, nechte stejnou váhu na všech.</li><li>Klepněte na "Přidat poznámku" pro přidání dalších řádků.</li><li>Abyste věděli, jakou známku potřebujete, napište si svůj cíl a váhu toho, co chybí.</li></ol></section><section class="te-sirvio" id="te-sirvio"><p>Děkuji, že jste Calcumakk použili. Pomohlo to? <button data-ts="si" type="button">Ano</button> · <button data-ts="no" type="button">Ne</button></p><div id="ts-respuesta"></div></section><section class="h-sec faq"><h2>Časté dotazy</h2><details><summary>Jaká je váha bankovky?</summary><p>Je to o tom, kolik ta známka má hodnotu v rámci konečného průměru. Zkouška s hodnotou 40 % váží víc než úkol za 10 %. Váhy nemusí být sčítané až 100: výpočet je upravuje.</p></details><details><summary>Jak se průměr počítá v pesos?</summary><p>Každá nota se vynásobí svou hmotností, výsledky se sečtou a vydělí součtem vah.</p></details><details><summary>Jak se počítá známka, kterou potřebuji?</summary><p>Celkový počet bodů potřebných k dosažení cíle se vypočítá a částka, kterou jste již přidali, se odečte. Zbývající částka se vydělí zbývající váhou.</p></details><details><summary>Funguje to na nějaké stupnici hodnocení?</summary><p>Ano. Funguje to s čísly od 0 do 10, 0 až 100, písmeny s číselnou ekvivalencí nebo jakoukoli jinou stupnicí, pokud použijete stejnou stupnici na všech notách.</p></details><details><summary>Je to, co napíšu, posíláno na nějaký server?</summary><p>Ne. Všechny výpočty se provádějí ve vašem prohlížeči a čísla neopouštějí váš počítač.</p></details></section></div>
+<div class="h-resto"><section class="h-sec"><h2>Jak na to</h2><ol><li>Napište každou notu a její váhu. Pokud mají všechny stejnou hodnotu, nechte stejnou váhu na všech.</li><li>Klepněte na "Přidat známku" pro přidání dalších řádků.</li><li>Abyste věděli, jakou známku potřebujete, napište si svůj cíl a váhu toho, co chybí.</li></ol></section><section class="te-sirvio" id="te-sirvio"><p>Děkuji, že jste Calcumakk použili. Pomohlo to? <button data-ts="si" type="button">Ano</button> · <button data-ts="no" type="button">Ne</button></p><div id="ts-respuesta"></div></section><section class="h-sec faq"><h2>Časté dotazy</h2><details><summary>Jaká je váha bankovky?</summary><p>Je to o tom, kolik ta známka má hodnotu v rámci konečného průměru. Zkouška s hodnotou 40 % váží víc než úkol za 10 %. Váhy nemusí být sčítané až 100: výpočet je upravuje.</p></details><details><summary>Jak se průměr počítá v pesos?</summary><p>Každá nota se vynásobí svou hmotností, výsledky se sečtou a vydělí součtem vah.</p></details><details><summary>Jak se počítá známka, kterou potřebuji?</summary><p>Celkový počet bodů potřebných k dosažení cíle se vypočítá a částka, kterou jste již přidali, se odečte. Zbývající částka se vydělí zbývající váhou.</p></details><details><summary>Funguje to na nějaké stupnici hodnocení?</summary><p>Ano. Funguje to s čísly od 0 do 10, 0 až 100, písmeny s číselnou ekvivalencí nebo jakoukoli jinou stupnicí, pokud použijete stejnou stupnici na všech notách.</p></details><details><summary>Je to, co napíšu, posíláno na nějaký server?</summary><p>Ne. Všechny výpočty se provádějí ve vašem prohlížeči a čísla neopouštějí váš počítač.</p></details></section></div>
 </div></div>
 </main>
 <footer class="pie">
@@ -91,13 +91,13 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <span class="otras">Také od Thormakk: <a data-no-traducir="" href="https://folio.thormakk.dev/cs/">Foliomakk</a> · <a data-no-traducir="" href="https://imago.thormakk.dev/cs/">Imagomakk</a> · <a data-no-traducir="" href="https://signo.thormakk.dev/cs/">Signomakk</a> · <a data-no-traducir="" href="https://rota.thormakk.dev/cs/">Rotamakk</a> · <a data-no-traducir="" href="https://verbo.thormakk.dev/cs/">Verbomakk</a> · <a data-no-traducir="" href="https://audio.thormakk.dev/cs/">Auremakk</a> · <a data-no-traducir="" href="https://keyarmor.thormakk.dev/cs/">KeyArmor</a> · <a data-no-traducir="" href="https://keyarmordocs.thormakk.dev/cs/">KeyArmor Docs</a></span>
 </div></div>
 </footer>
-<script src="/js/i18n/rutas.js?v=56"></script>
-<script src="/js/i18n/cs.js?v=56"></script>
-<script src="/js/i18n.js?v=56"></script>
-<script src="/js/barra.js?v=56"></script>
-<script src="/js/comun.js?v=56"></script>
-<script src="/js/sitio.js?v=56"></script>
-<script src="/js/calculos.js?v=56"></script>
-<script src="/js/calcu.js?v=56"></script>
+<script src="/js/i18n/rutas.js?v=57"></script>
+<script src="/js/i18n/cs.js?v=57"></script>
+<script src="/js/i18n.js?v=57"></script>
+<script src="/js/barra.js?v=57"></script>
+<script src="/js/comun.js?v=57"></script>
+<script src="/js/sitio.js?v=57"></script>
+<script src="/js/calculos.js?v=57"></script>
+<script src="/js/calcu.js?v=57"></script>
 </body>
 </html>

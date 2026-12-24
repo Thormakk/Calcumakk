@@ -32,9 +32,9 @@
 <link href="/img/icono.svg" rel="icon" type="image/svg+xml"/>
 <link as="font" crossorigin="" href="/fuentes/instrument-serif-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/fuentes/inter-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
-<link href="/css/signomakk.css?v=56" rel="stylesheet"/>
-<link href="/css/generador.css?v=56" rel="stylesheet"/>
-<link href="/css/calcu.css?v=56" rel="stylesheet"/>
+<link href="/css/signomakk.css?v=57" rel="stylesheet"/>
+<link href="/css/generador.css?v=57" rel="stylesheet"/>
+<link href="/css/calcu.css?v=57" rel="stylesheet"/>
 <script>
 
 (function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){d.classList.add("armada")},4000);if(location.hostname==="calcu.thormakk.dev")d.classList.add("produccion");try{if(localStorage.getItem("calcumakk-sin-anuncios")){d.classList.add("sin-anuncios");d.dataset.anuncio="ninguno"}}catch(e){}if(d.classList.contains("produccion")&&!d.classList.contains("sin-anuncios")&&!self.crossOriginIsolated){var a=document.createElement("script");a.async=true;a.crossOrigin="anonymous";a.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1961541553388127";document.head.appendChild(a)}var q=new URLSearchParams(location.search),t=q.get("tema");
@@ -72,7 +72,7 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <header class="h-cabeza"><div class="h-linea"><span></span><h1>贷款计算器</h1><span></span></div>
 <p class="bajada">写下金额、年利率和期限，并查看每月分期、总额和利息金额。</p></header>
 <div class="h-principal">
-<section aria-label="计算器" class="gen cx-gen" data-calc="prestamo"><div class="gen-datos"><div class="cx-campos"><div class="campo cx-num"><label for="p-cap">贷款金额</label><input autocomplete="off" id="p-cap" inputmode="decimal" type="text" value="100000"/></div><div class="campo cx-num"><label for="p-tasa">年利率（%）</label><input autocomplete="off" id="p-tasa" inputmode="decimal" type="text" value="12"/></div><div class="campo cx-num"><label for="p-plazo">截止日期</label><input autocomplete="off" id="p-plazo" inputmode="decimal" type="text" value="12"/></div><div class="desp" data-op="p-unidad"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">术语单位</span> <span class="desp-valor">月份</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="true" data-v="m" role="option">月份</li><li aria-selected="false" data-v="a" role="option">岁月</li></ul></div><div class="desp" data-op="p-cap-tipo"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">本金中加计利息</span> <span class="desp-valor">每个月</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="true" data-v="12" role="option">每个月</li><li aria-selected="false" data-v="4" role="option">每3个月一次</li><li aria-selected="false" data-v="2" role="option">每6个月一次</li><li aria-selected="false" data-v="1" role="option">一年一次</li><li aria-selected="false" data-v="365" role="option">每天</li></ul></div></div></div><div aria-live="polite" class="cx-res"><div class="cx-dato cx-grande"><span>月费</span><b id="p-cuota">—</b></div><div class="cx-dato"><span>应支付总额</span><b id="p-total">—</b></div><div class="cx-dato"><span>总利息</span><b id="p-int">—</b></div></div></section>
+<section aria-label="计算器" class="gen cx-gen" data-calc="prestamo"><div class="gen-datos"><div class="cx-campos"><div class="campo cx-num"><label for="p-cap">贷款金额</label><input autocomplete="off" id="p-cap" inputmode="decimal" type="text" value="100000"/></div><div class="campo cx-num"><label for="p-tasa">年利率（%）</label><input autocomplete="off" id="p-tasa" inputmode="decimal" type="text" value="12"/></div><div class="campo cx-num"><label for="p-plazo">期限</label><input autocomplete="off" id="p-plazo" inputmode="decimal" type="text" value="12"/></div><div class="desp" data-op="p-unidad"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">期限单位</span> <span class="desp-valor">月份</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="true" data-v="m" role="option">月份</li><li aria-selected="false" data-v="a" role="option">岁月</li></ul></div><div class="desp" data-op="p-cap-tipo"><button aria-expanded="false" class="desp-boton" type="button"><span class="desp-texto"><span class="desp-rotulo">本金中加计利息</span> <span class="desp-valor">每个月</span></span><svg aria-hidden="true" viewbox="0 0 24 24"><path d="m6 9 6 6 6-6"></path></svg></button><ul class="desp-lista" hidden="" role="listbox"><li aria-selected="true" data-v="12" role="option">每个月</li><li aria-selected="false" data-v="4" role="option">每3个月一次</li><li aria-selected="false" data-v="2" role="option">每6个月一次</li><li aria-selected="false" data-v="1" role="option">一年一次</li><li aria-selected="false" data-v="365" role="option">每天</li></ul></div></div></div><div aria-live="polite" class="cx-res"><div class="cx-dato cx-grande"><span>每月还款额</span><b id="p-cuota">—</b></div><div class="cx-dato"><span>应支付总额</span><b id="p-total">—</b></div><div class="cx-dato"><span>总利息</span><b id="p-int">—</b></div></div></section>
 <aside aria-label="广告" class="anuncio anuncio-franja-herr"><div><b data-medida="728 × 90"></b><small>广告位 1</small></div></aside>
 </div>
 <aside aria-label="选项" class="h-opciones"><aside aria-label="广告" class="anuncio anuncio-herr"><div><b data-medida="300 × 250"></b><small>广告位 1</small></div></aside></aside>
@@ -91,13 +91,13 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <span class="otras">同样来自 Thormakk： <a data-no-traducir="" href="https://folio.thormakk.dev/zh/">Foliomakk</a> · <a data-no-traducir="" href="https://imago.thormakk.dev/zh/">Imagomakk</a> · <a data-no-traducir="" href="https://signo.thormakk.dev/zh/">Signomakk</a> · <a data-no-traducir="" href="https://rota.thormakk.dev/zh/">Rotamakk</a> · <a data-no-traducir="" href="https://verbo.thormakk.dev/zh/">Verbomakk</a> · <a data-no-traducir="" href="https://audio.thormakk.dev/zh/">Auremakk</a> · <a data-no-traducir="" href="https://keyarmor.thormakk.dev/zh/">KeyArmor</a> · <a data-no-traducir="" href="https://keyarmordocs.thormakk.dev/zh/">KeyArmor Docs</a></span>
 </div></div>
 </footer>
-<script src="/js/i18n/rutas.js?v=56"></script>
-<script src="/js/i18n/zh.js?v=56"></script>
-<script src="/js/i18n.js?v=56"></script>
-<script src="/js/barra.js?v=56"></script>
-<script src="/js/comun.js?v=56"></script>
-<script src="/js/sitio.js?v=56"></script>
-<script src="/js/calculos.js?v=56"></script>
-<script src="/js/calcu.js?v=56"></script>
+<script src="/js/i18n/rutas.js?v=57"></script>
+<script src="/js/i18n/zh.js?v=57"></script>
+<script src="/js/i18n.js?v=57"></script>
+<script src="/js/barra.js?v=57"></script>
+<script src="/js/comun.js?v=57"></script>
+<script src="/js/sitio.js?v=57"></script>
+<script src="/js/calculos.js?v=57"></script>
+<script src="/js/calcu.js?v=57"></script>
 </body>
 </html>

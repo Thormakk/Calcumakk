@@ -28,16 +28,16 @@ window.IM_DIC = {
   Mes: "もっと見る",
   "Abrir el calendario": "カレンダーを開く",
   "País (para descontar sus feriados)": "国(休暇を控除するため)",
-  "Feriados descontados": "割引休暇",
+  "Feriados descontados": "差し引く祝日",
   "Buscá un país": "国を検索",
   "Quitar el país": "国を削除する",
   "Año anterior": "前年度",
-  "Año siguiente": "来年。",
-  "Fin de semana: no se descuenta": "週末:割引なし",
-  "Feriados de {0} entre esas fechas": "{0}その間の休日",
+  "Año siguiente": "翌年",
+  "Fin de semana: no se descuenta": "週末：差し引かない",
+  "Feriados de {0} entre esas fechas": "{0}の祝日（この期間内）",
   "No hay feriados nacionales de {0} entre esas fechas.": "その期間の間に国民の {0} 日はありません。",
   "Sin datos de feriados para ese período.": "その期間の祝日データはありません。",
   "Faltan datos de algún año.": "一部の年のデータが欠落しています。",
   "No se pudieron cargar los feriados. Probá de nuevo.": "祝日は請求できませんでした。もう一度お試しください。",
-  "Peso (%)": "重量(%)"
+  "Peso (%)": "重み(%)"
 };

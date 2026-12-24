@@ -28,16 +28,16 @@ window.IM_DIC = {
   Mes: "更多",
   "Abrir el calendario": "打开日历",
   "País (para descontar sus feriados)": "国家（用于扣除您的假期）",
-  "Feriados descontados": "优惠假期",
+  "Feriados descontados": "扣除的假日",
   "Buscá un país": "搜索国家",
   "Quitar el país": "删除该国家",
   "Año anterior": "上一年",
   "Año siguiente": "明年",
-  "Fin de semana: no se descuenta": "周末：无折扣",
-  "Feriados de {0} entre esas fechas": "{0}这些日期之间的假期",
+  "Fin de semana: no se descuenta": "周末：不扣除",
+  "Feriados de {0} entre esas fechas": "这些日期之间的{0}假日",
   "No hay feriados nacionales de {0} entre esas fechas.": "在这些日期之间没有全国 {0} 假日。",
   "Sin datos de feriados para ese período.": "该期间没有假期数据。",
   "Faltan datos de algún año.": "部分年份的数据缺失。",
   "No se pudieron cargar los feriados. Probá de nuevo.": "假期无法收费。请再试一次。",
-  "Peso (%)": "重量（%）"
+  "Peso (%)": "权重（%）"
 };

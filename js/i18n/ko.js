@@ -28,16 +28,16 @@ window.IM_DIC = {
   Mes: "더 보기",
   "Abrir el calendario": "캘린더 열기",
   "País (para descontar sus feriados)": "국가 (휴가 공제용)",
-  "Feriados descontados": "할인된 휴가",
+  "Feriados descontados": "제외한 공휴일",
   "Buscá un país": "국가 검색",
   "Quitar el país": "국가를 제거하세요",
   "Año anterior": "전년도",
-  "Año siguiente": "내년이야",
-  "Fin de semana: no se descuenta": "주말: 할인 없음",
-  "Feriados de {0} entre esas fechas": "{0} 그 날짜들 사이의 공휴일",
+  "Año siguiente": "다음 해",
+  "Fin de semana: no se descuenta": "주말: 제외됨",
+  "Feriados de {0} entre esas fechas": "해당 기간의 {0} 공휴일",
   "No hay feriados nacionales de {0} entre esas fechas.": "이 날짜들 사이에는 국가 공휴일이 {0} 없습니다.",
   "Sin datos de feriados para ese período.": "그 기간에 대한 휴일 데이터는 없습니다.",
   "Faltan datos de algún año.": "일부 연도의 데이터가 누락되어 있습니다.",
   "No se pudieron cargar los feriados. Probá de nuevo.": "휴일은 청구할 수 없습니다. 다시 시도해 보세요.",
-  "Peso (%)": "중량 (%)"
+  "Peso (%)": "가중치 (%)"
 };
