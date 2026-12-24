@@ -32,9 +32,9 @@
 <link href="/img/icono.svg" rel="icon" type="image/svg+xml"/>
 <link as="font" crossorigin="" href="/fuentes/instrument-serif-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="/fuentes/inter-latin-400-normal.woff2" rel="preload" type="font/woff2"/>
-<link href="/css/signomakk.css?v=55" rel="stylesheet"/>
-<link href="/css/generador.css?v=55" rel="stylesheet"/>
-<link href="/css/calcu.css?v=55" rel="stylesheet"/>
+<link href="/css/signomakk.css?v=56" rel="stylesheet"/>
+<link href="/css/generador.css?v=56" rel="stylesheet"/>
+<link href="/css/calcu.css?v=56" rel="stylesheet"/>
 <script>
 
 (function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){d.classList.add("armada")},4000);if(location.hostname==="calcu.thormakk.dev")d.classList.add("produccion");try{if(localStorage.getItem("calcumakk-sin-anuncios")){d.classList.add("sin-anuncios");d.dataset.anuncio="ninguno"}}catch(e){}if(d.classList.contains("produccion")&&!d.classList.contains("sin-anuncios")&&!self.crossOriginIsolated){var a=document.createElement("script");a.async=true;a.crossOrigin="anonymous";a.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1961541553388127";document.head.appendChild(a)}var q=new URLSearchParams(location.search),t=q.get("tema");
@@ -76,7 +76,7 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <aside aria-label="Annonser" class="anuncio anuncio-franja-herr"><div><b data-medida="728 × 90"></b><small>Annonsutrymme 1</small></div></aside>
 </div>
 <aside aria-label="Alternativ" class="h-opciones"><aside aria-label="Annonser" class="anuncio anuncio-herr"><div><b data-medida="300 × 250"></b><small>Annonsutrymme 1</small></div></aside></aside>
-<div class="h-resto"><section class="h-sec"><h2>Så gör du</h2><ol><li>Skriv ner beloppet du lånar.</li><li>Ange den årliga räntan och välj hur ofta ränta läggs till på kapitalet.</li><li>Då kommer termen, i månader eller år.</li><li>Titta på den månatliga avbetalningen, det totala beloppet att betala och räntan.</li></ol></section><section class="te-sirvio" id="te-sirvio"><p>Tack för att du använder Calcumakk. Hjälpte det? <button data-ts="si" type="button">Ja</button> · <button data-ts="no" type="button">Nej</button></p><div id="ts-respuesta"></div></section><section class="h-sec faq"><h2>Vanliga frågor</h2><details><summary>Vilken typ av lån beräknar du?</summary><p>Ett lån med fasta avbetalningar och fast ränta (franskt system) är det vanligaste. Varje avbetalning är lika och har initialt högre ränta och mindre kapital.</p></details><details><summary>Vad betyder "ränta tillför kapitalet"?</summary><p>Det handlar om hur ofta den tjänade räntan blir en del av skulden och börjar generera mer ränta. I de flesta lån är det varje månad. Om din ränta är en årlig effektiv ränta (TEA), välj "En gång om året."</p></details><details><summary>Hur beräknas månadsavgiften?</summary><p>Den årliga räntan divideras med antalet gånger ränta läggs till under året, och sedan läggs den till en månad. Om de läggs till varje månad är det den årliga räntan dividerad med 12. Om de läggs till en gång per år är det den tolfte roten av (1 + ränta) minus 1. Med samma siffra ger det en något mindre delbetalning om man lägger till räntan mer sällan.</p></details><details><summary>Inkluderar det provisioner, försäkringar eller skatter?</summary><p>Nej. Beräkna endast kapital och ränta. De extra kostnader som din bank debiterar läggs separat samman.</p></details><details><summary>Vad händer om hastigheten är noll?</summary><p>Avbetalningen är beloppet dividerat med antalet månader.</p></details><details><summary>Är det ett erbjudande eller ett kontrakt?</summary><p>Nej. Det är bara en grov uppskattning. De verkliga villkoren fastställs av institutionen som lånar ut pengarna.</p></details><details><summary>Skickas det jag skriver till någon server?</summary><p>Nej. Alla beräkningar görs i din webbläsare och siffrorna lämnar inte datorn.</p></details></section></div>
+<div class="h-resto"><section class="h-sec"><h2>Så gör du</h2><ol><li>Skriv ner beloppet du lånar.</li><li>Ange den årliga räntan och välj hur ofta ränta läggs till på kapitalet.</li><li>Då kommer termen, i månader eller år.</li><li>Titta på den månatliga avbetalningen, det totala beloppet att betala och räntan.</li></ol></section><section class="te-sirvio" id="te-sirvio"><p>Tack för att du använder Calcumakk. Hjälpte det? <button data-ts="si" type="button">Ja</button> · <button data-ts="no" type="button">Nej</button></p><div id="ts-respuesta"></div></section><section class="h-sec faq"><h2>Vanliga frågor</h2><details><summary>Vilken typ av lån beräknar du?</summary><p>Ett lån med fasta avbetalningar och fast ränta (franskt system) är det vanligaste. Varje avbetalning är lika och har initialt högre ränta och mindre kapital.</p></details><details><summary>Vad betyder "ränta tillför kapitalet"?</summary><p>Det handlar om hur ofta den tjänade räntan blir en del av skulden och börjar generera mer ränta. I de flesta lån är det varje månad. Om din ränta är en årlig effektiv ränta (TEA), välj "En gång om året."</p></details><details><summary>Hur beräknas månadsavgiften?</summary><p>Den årliga räntan delas med antalet gånger räntan läggs till under året och räknas sedan om till en månad. Om räntan läggs till varje månad är det den årliga räntan delad med 12. Om den läggs till en gång per år är det tolfte roten ur (1 + ränta) minus 1. Med samma siffra ger det en något lägre rata om räntan läggs till mer sällan.</p></details><details><summary>Inkluderar det provisioner, försäkringar eller skatter?</summary><p>Nej. Beräkna endast kapital och ränta. De extra kostnader som din bank debiterar läggs separat samman.</p></details><details><summary>Vad händer om hastigheten är noll?</summary><p>Avbetalningen är beloppet dividerat med antalet månader.</p></details><details><summary>Är det ett erbjudande eller ett kontrakt?</summary><p>Nej. Det är bara en grov uppskattning. De verkliga villkoren fastställs av institutionen som lånar ut pengarna.</p></details><details><summary>Skickas det jag skriver till någon server?</summary><p>Nej. Alla beräkningar görs i din webbläsare och siffrorna lämnar inte datorn.</p></details></section></div>
 </div></div>
 </main>
 <footer class="pie">
@@ -91,13 +91,13 @@ if(t==="tinta"||t==="papel")d.dataset.tema=t;})();
 <span class="otras">Även från Thormakk: <a data-no-traducir="" href="https://folio.thormakk.dev/sv/">Foliomakk</a> · <a data-no-traducir="" href="https://imago.thormakk.dev/sv/">Imagomakk</a> · <a data-no-traducir="" href="https://signo.thormakk.dev/sv/">Signomakk</a> · <a data-no-traducir="" href="https://rota.thormakk.dev/sv/">Rotamakk</a> · <a data-no-traducir="" href="https://verbo.thormakk.dev/sv/">Verbomakk</a> · <a data-no-traducir="" href="https://audio.thormakk.dev/sv/">Auremakk</a> · <a data-no-traducir="" href="https://keyarmor.thormakk.dev/sv/">KeyArmor</a> · <a data-no-traducir="" href="https://keyarmordocs.thormakk.dev/sv/">KeyArmor Docs</a></span>
 </div></div>
 </footer>
-<script src="/js/i18n/rutas.js?v=55"></script>
-<script src="/js/i18n/sv.js?v=55"></script>
-<script src="/js/i18n.js?v=55"></script>
-<script src="/js/barra.js?v=55"></script>
-<script src="/js/comun.js?v=55"></script>
-<script src="/js/sitio.js?v=55"></script>
-<script src="/js/calculos.js?v=55"></script>
-<script src="/js/calcu.js?v=55"></script>
+<script src="/js/i18n/rutas.js?v=56"></script>
+<script src="/js/i18n/sv.js?v=56"></script>
+<script src="/js/i18n.js?v=56"></script>
+<script src="/js/barra.js?v=56"></script>
+<script src="/js/comun.js?v=56"></script>
+<script src="/js/sitio.js?v=56"></script>
+<script src="/js/calculos.js?v=56"></script>
+<script src="/js/calcu.js?v=56"></script>
 </body>
 </html>
