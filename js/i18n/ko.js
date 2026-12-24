@@ -15,7 +15,7 @@ window.IM_DIC = {
   "Escribí tu mensaje.": "메시지를 입력하세요.",
   "Enviando…": "보내는 중…",
   "No se pudo enviar. Probá de nuevo en un rato.": "전송할 수 없었습니다. 조금 있다가 다시 시도해 보세요.",
-  'Nos alegra. Si creés que podemos mejorar algo, <a href="/es/escribinos/">podés escribirnos</a>.': '저희는 기쁩니다. 우리가 뭔가를 개선할 수 있다고 생각하신다면, <a href="/es/escribinos/">저희에게 편지를 보내셔도 됩니다</a>.',
+  'Nos alegra. Si creés que podemos mejorar algo, <a href="/es/escribinos/">podés escribirnos</a>.': '그렇게 말씀해 주셔서 기쁩니다. 개선할 점이 있다고 생각하시면 <a href="/es/escribinos/">저희에게 알려 주세요</a>.',
   "Lamentamos que no te haya servido. ¿Qué pasó?": "도움이 되지 못해 죄송합니다. 무슨 일이 있었나요?",
   Calendario: "캘린더",
   "Mes anterior": "이전 달",
