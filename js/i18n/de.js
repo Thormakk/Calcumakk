@@ -27,7 +27,7 @@ window.IM_DIC = {
   "Día": "Tag",
   Mes: "Mehr",
   "Abrir el calendario": "Öffnen Sie den Kalender",
-  "País (para descontar sus feriados)": "Land (um deine Urlaube abzuziehen)",
+  "País (para descontar sus feriados)": "Land (um dessen Feiertage abzuziehen)",
   "Feriados descontados": "Vergünstigte Feiertage",
   "Buscá un país": "Nach einem Land suchen",
   "Quitar el país": "Entfernen Sie das Land",
