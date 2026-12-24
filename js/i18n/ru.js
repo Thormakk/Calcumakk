@@ -15,7 +15,7 @@ window.IM_DIC = {
   "Escribí tu mensaje.": "Напишите сообщение.",
   "Enviando…": "Отправка…",
   "No se pudo enviar. Probá de nuevo en un rato.": "Не удалось отправить. Попробуйте ещё раз чуть позже.",
-  'Nos alegra. Si creés que podemos mejorar algo, <a href="/es/escribinos/">podés escribirnos</a>.': 'Мы рады. Если вы считаете, что мы можем что-то улучшить, <a href="/es/escribinos/">можете написать нам</a>.',
+  'Nos alegra. Si creés que podemos mejorar algo, <a href="/es/escribinos/">podés escribirnos</a>.': 'Нам приятно. Если вы считаете, что мы можем что-то улучшить, <a href="/es/escribinos/">можете написать нам</a>.',
   "Lamentamos que no te haya servido. ¿Qué pasó?": "Жаль, что это не помогло. Что случилось?",
   Calendario: "Календарь",
   "Mes anterior": "Предыдущий месяц",
