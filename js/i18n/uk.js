@@ -27,7 +27,7 @@ window.IM_DIC = {
   "Día": "День",
   Mes: "Детальніше",
   "Abrir el calendario": "Відкрити календар",
-  "País (para descontar sus feriados)": "Країна (для вирахування відпустки)",
+  "País (para descontar sus feriados)": "Країна (для віднімання свят)",
   "Feriados descontados": "Віднімані свята",
   "Buscá un país": "Пошук країни",
   "Quitar el país": "Видалити країну",
