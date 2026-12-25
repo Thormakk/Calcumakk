@@ -27,7 +27,7 @@ window.IM_DIC = {
   "Día": "Hari",
   Mes: "Selengkapnya",
   "Abrir el calendario": "Buka kalender",
-  "País (para descontar sus feriados)": "Negara (untuk mengurangi liburan Anda)",
+  "País (para descontar sus feriados)": "Negara (untuk mengurangi hari libur)",
   "Feriados descontados": "Hari libur dikurangi",
   "Buscá un país": "Cari sebuah negara",
   "Quitar el país": "Hapus negara",
