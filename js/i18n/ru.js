@@ -1,5 +1,5 @@
 window.IM_DIC = {
-  "Año": "Год выпуска",
+  "Año": "Год",
   Escribinos: "Напишите нам",
   "Contanos qué pasó, qué mejorarías o lo que quieras preguntar.": "Расскажите, что случилось, что бы вы улучшили или о чём хотите спросить.",
   "Tu mensaje": "Ваше сообщение",
@@ -27,7 +27,7 @@ window.IM_DIC = {
   "Día": "День",
   Mes: "Подробнее",
   "Abrir el calendario": "Откройте календарь",
-  "País (para descontar sus feriados)": "Страна (для вычета отпуска)",
+  "País (para descontar sus feriados)": "Страна (чтобы вычесть её праздники)",
   "Feriados descontados": "Вычтенные праздники",
   "Buscá un país": "Поиск страны",
   "Quitar el país": "Удалить страну",
